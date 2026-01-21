@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>JobGate</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; width: 340px; padding: 12px; }
+      h3 { margin: 6px 0; }
+      .muted { opacity: .7; font-size: 12px; margin-bottom: 10px; line-height: 1.25; }
+      label { display:block; font-size: 12px; opacity: .85; margin-top: 10px; }
+      input, select, button, textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 6px;
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(0,0,0,.15);
+        font-size: 13px;
+      }
+      textarea { min-height: 58px; resize: vertical; }
+      button { cursor: pointer; border: none; color: white; font-weight: 800; }
+      button.primary { background: #4da3ff; }
+      button.secondary { background: #444; }
+      button.danger { background: #c0392b; }
+      button.ghost { background: #2c2c2c; }
+      .row { display:flex; gap:10px; }
+      .row > div { flex:1; }
+      .section { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,.08); }
+      #status { margin-top: 10px; font-size: 12px; opacity: .75; white-space: pre-wrap; }
+      .credits {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(0,0,0,.08);
+        font-size: 11px;
+        opacity: .8;
+        line-height: 1.35;
+      }
+      .credits a { color: #4da3ff; text-decoration: none; font-weight: 900; }
+      .credits a:hover { text-decoration: underline; }
+      .hint { font-size: 11px; opacity: .7; margin-top: 6px; line-height: 1.25; }
+    </style>
+  </head>
+  <body>
+    <h3>JobGate</h3>
+    <div class="muted">
+      Locks the sites you list below until you apply to jobs. Jobs come from the
+      SimplifyJobs Summer 2026 Internships list (credited).
+    </div>
+
+    <label>Blocked sites (comma separated hostnames)</label>
+    <input id="blockedSites" placeholder="youtube.com, twitter.com" />
+    <div class="hint">Hostnames only (no https://). "youtube.com" blocks youtube.com and www.youtube.com</div>
+
+    <div class="row">
+      <div>
+        <label>Jobs to unlock</label>
+        <input id="requiredJobs" type="number" min="1" />
+      </div>
+      <div>
+        <label>Minutes unlocked</label>
+        <input id="unlockMinutes" type="number" min="1" />
+      </div>
+    </div>
+
+    <label>Show jobs posted/updated within</label>
+    <select id="maxJobAgeDays">
+      <option value="1">Last 24 hours</option>
+      <option value="3">Last 3 days</option>
+      <option value="7">Last 7 days</option>
+      <option value="14">Last 2 weeks</option>
+    </select>
+
+    <label>Sort</label>
+    <select id="sortMode">
+      <option value="recent">Recent</option>
+      <option value="relevant">Relevant</option>
+    </select>
+
+    <label>Country</label>
+    <select id="countryMode">
+      <option value="any">Any</option>
+      <option value="us">USA only</option>
+      <option value="ca">Canada only</option>
+    </select>
+
+    <label>US States (optional)</label>
+    <input id="usStatesCsv" placeholder="IL, CA, NY (leave blank = any state)" />
+    <div class="hint">Only used when Country = USA only</div>
+
+    <label>Relevance keywords (comma separated)</label>
+    <textarea id="relevanceKeywordsCsv"></textarea>
+
+    <button id="save" class="primary">Save Settings</button>
+
+    <div class="section">
+      <button id="openPanel" class="ghost">Open Job Panel (on current tab)</button>
+      <button id="refreshJobs" class="secondary" style="margin-top:8px;">Refresh Jobs (GitHub)</button>
+    </div>
+
+    <div class="section">
+      <button id="pause" class="danger">Pause JobGate (24h)</button>
+      <button id="unpause" class="secondary" style="margin-top:8px;">Unpause JobGate</button>
+    </div>
+
+    <div id="status"></div>
+
+    <div class="credits">
+      Data source:
+      <a href="#" id="creditLink">SimplifyJobs Summer 2026 Internships</a>
+      (maintained daily by Pitt CSC & Simplify).
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
